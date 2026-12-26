@@ -1,22 +1,490 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maxim Treur</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700;800&family=Fraunces:ital,wght@0,300;1,300&family=Oswald:wght@600&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
-<nav><b>Maxim Treur</b><a href="index.html" aria-current="page">Home</a><a href="index.html#about">About me</a><a href="work.html">My work</a><a href="pricing.html">Prices</a><a href="contact.html">Contact</a></nav>
-<main><section class="in red"><h1>Hey, I'm<br>Maxim.</h1><p class="lead">Websites for your business.</p><a class="btn" href="contact.html">Send me a message</a><a class="btn alt" href="#about">About me</a></section><section class="in" id="about"><h2>About me</h2><p class="lead">I'm Maxim and I make websites. My older brother showed me how about a year ago, and I was hooked. I love that you start with an empty screen and end up with something real that people can visit. Now I want to do that for your business.</p></section><section class="in sky"><h2>Stuff I've made</h2><p>Practice designs for businesses I made up.</p><div class="shots"><a href="restaurant.html"><div class="browser" aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;700;800&family=Fraunces:ital,wght@0,300;1,300&family=Oswald:wght@500;600;700&family=Inter:wght@400;700;800&display=swap">
+<style>body{margin:0;background:#fff}</style></head><body>
+<div id="app"></div>
+<template id="p-home"><style>*{box-sizing:border-box}
+:host{color-scheme:light;--red:#ff4f2b;--ink:#14110f;--sky:#bfe3ff;--lime:#d8f55a;--white:#fffdf8}
+:host{display:block;margin:0;background:var(--white);color:var(--ink);font:18px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+nav,.in,footer{padding-left:max(20px,calc((100% - 1040px)/2),env(safe-area-inset-left,0px));padding-right:max(20px,calc((100% - 1040px)/2),env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:18px;background:var(--red);font-weight:700}
+nav b{margin-right:auto}nav a{color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--ink)}
+h1,h2{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;line-height:.98;letter-spacing:-.035em;margin:0 0 .35em}
+h1{font-size:clamp(3.4rem,12vw,8.5rem)}h2{font-size:clamp(2rem,5vw,3.4rem)}
+a{color:var(--ink);text-underline-offset:4px}p,ul,ol{margin:0 0 1em;max-width:54ch}
+.in{padding-block:64px}.red{background:var(--red)}.sky{background:var(--sky)}.lime{background:var(--lime)}
+.dark{background:var(--ink);color:var(--white)}
+.lead{font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;max-width:34ch}
+.btn{display:inline-block;margin:14px 14px 0 0;padding:14px 24px;background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--white);transition:transform .15s,box-shadow .15s}
+.btn.alt{background:var(--white);color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}
+.shots a{display:block;text-decoration:none;font-weight:700;transform:rotate(-2.5deg);transition:transform .25s}
+.shots a:nth-child(2){transform:rotate(2deg) translateY(22px)}.shots a:nth-child(3){transform:rotate(-1deg)}
+.shots a:hover{transform:rotate(0) translateY(-6px)}
+.browser{margin:0 0 12px;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.project{display:block;margin-bottom:8px}
+.price{display:block;font:800 clamp(4.5rem,16vw,10rem)/1 "Bricolage Grotesque",Impact,sans-serif;letter-spacing:-.05em}
+footer{padding-block:28px;background:var(--ink);color:var(--white)}
+@media(max-width:700px){.shots{grid-template-columns:1fr;gap:40px}.shots a:nth-child(2){transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* concept screens: sized in cqw so they scale like a screenshot */
+.browser{container-type:inline-size;overflow:hidden;background:#dfe0e6}
+.bar{display:flex;gap:6px;padding:9px 13px}.bar u{width:9px;height:9px;border-radius:50%;background:#a9acb8}
+.scr{aspect-ratio:16/11;font-size:1.7cqw;line-height:1.45;display:flex;flex-direction:column;overflow:hidden}
+.mn{display:flex;justify-content:space-between;align-items:center;gap:2em;padding:2em 3.4em;font-size:.95em}
+.mn span{opacity:.75;word-spacing:1.4em}
+.resto{background:radial-gradient(circle at 80% 45%,#7a4a24 0,#2b1b10 32%,#120e0a 70%);color:#f4ead9;font-family:"Plus Jakarta Sans",sans-serif}
+.resto .logo{font:italic 300 1.7em Fraunces,Georgia,serif}
+.resto .main{flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:0 3.4em}
+.resto strong{display:block;font:300 5.4em/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.resto em{color:#e2a864}
+.resto .pill{display:inline-block;margin-top:2.2em;border:1px solid #e2a864;border-radius:99px;padding:.7em 1.8em}
+.resto svg{width:100%}
+.resto .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5em;padding:2em 3.4em 2.6em;border-top:1px solid #f4ead933}
+.resto .menu b{display:block;font:300 1.5em Fraunces,Georgia,serif}.resto .menu i{font-style:normal;opacity:.65;font-size:.9em}
+.barber{background:#0e0e0f;color:#eee9df}
+.barber .logo,.barber strong,.barber .list b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+.barber .logo{font-size:1.6em;letter-spacing:.14em}
+.barber .main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid #eee9df2e}
+.barber .big{padding:2em 3.4em;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2em}
+.barber strong{font-size:5.9em;line-height:1.04}
+.barber strong em{font-style:normal;color:transparent;-webkit-text-stroke:.012em #c9a46a}
+.barber .sq{background:#c9a46a;color:#0e0e0f;padding:.9em 2em;font-weight:800}
+.barber .list{border-left:1px solid #eee9df2e;padding:2.4em 3em;display:flex;flex-direction:column;justify-content:center}
+.barber .list div{display:flex;justify-content:space-between;gap:1em;padding:1.35em 0;border-bottom:1px solid #eee9df2e}
+.barber .list b{font-size:1.35em;letter-spacing:.06em}.barber .list i{font-style:normal;color:#c9a46a}
+.builder{background:#eceae4;color:#171a1c}
+.builder .logo{font-weight:800;font-size:1.4em;letter-spacing:-.03em}
+.builder .main{padding:1em 3.4em 0;display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
+.builder strong{font-size:5em;font-weight:800;letter-spacing:-.045em;line-height:1}
+.builder .sq{background:#171a1c;color:#fff;padding:.9em 1.8em;white-space:nowrap;font-weight:700}
+.builder .plan{flex:1;min-height:0;margin:2em 3.4em;background:#1d3b4a;display:flex}
+.builder .plan svg{width:100%;height:100%}
+.builder .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;padding:0 3.4em 2.4em}
+.builder .foot div{border-top:2px solid #171a1c;padding-top:.8em;font-weight:700}
+
+
+/* calmer, more professional */
+:host{--red:#10243f;--ink:#10243f;--sky:#eef2f7;--lime:#f6efe4;--white:#fff}
+nav{background:#10243f;color:#fff;font-weight:500}nav a{color:#c9d3e3}nav a[aria-current],nav a:hover{color:#fff;border-color:#f2b84b}
+.red{background:#10243f;color:#fff}.red a:not(.btn){color:#fff}
+h1{font-size:clamp(2.8rem,7vw,5rem);letter-spacing:-.025em}h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.in{padding-block:72px}.lead{font-size:clamp(1.15rem,2vw,1.35rem)}
+.btn,.btn.alt{box-shadow:none;border:1.5px solid #10243f;border-radius:8px;background:#10243f;color:#fff}
+.btn.alt{background:#fff;color:#10243f}.btn:hover{box-shadow:none;transform:translateY(-2px)}
+.red .btn{background:#f2b84b;border-color:#f2b84b;color:#10243f}.red .btn.alt{background:transparent;border-color:#fff8;color:#fff}
+.shots a,.shots a:nth-child(2),.shots a:nth-child(3){transform:none}.shots a:hover{transform:translateY(-6px)}
+.browser{border:1px solid #c8cfda;border-radius:10px;box-shadow:0 22px 40px -24px #10243f88}
+.price{font-size:clamp(3.6rem,10vw,6rem)}footer{background:#10243f}
+</style>
+<nav><b>Maxim Treur</b><a href="#home" aria-current="page">Home</a><a href="#about">About me</a><a href="#work">My work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a></nav>
+<main><section class="in red"><h1>Hey, I'm<br>Maxim.</h1><p class="lead">Websites for your business.</p><a class="btn" href="#contact">Send me a message</a><a class="btn alt" href="#about">About me</a></section><section class="in" id="about"><h2>About me</h2><p class="lead">I'm Maxim and I make websites. My older brother showed me how about a year ago, and I was hooked. I love that you start with an empty screen and end up with something real that people can visit. Now I want to do that for your business.</p></section><section class="in sky"><h2>Stuff I've made</h2><p>Practice designs for businesses I made up.</p><div class="shots"><a href="#restaurant"><div class="browser" aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
 <div class="scr resto"><div class="mn"><b class="logo">Zalvora</b><span>Menu Story Reserve</span></div>
 <div class="main"><div><strong>Slow food,<br><em>warm evenings.</em></strong><span class="pill">Reserve a table</span></div>
 <svg viewBox="0 0 200 200"><defs><radialGradient id="pl" cx=".4" cy=".35"><stop offset=".6" stop-color="#f7f1e6"/><stop offset="1" stop-color="#b9ad98"/></radialGradient><radialGradient id="sa" cx=".4" cy=".35"><stop offset="0" stop-color="#e9a04a"/><stop offset="1" stop-color="#6e2c12"/></radialGradient></defs><circle cx="108" cy="110" r="84" fill="#000" opacity=".35"/><circle cx="100" cy="100" r="84" fill="url(#pl)"/><circle cx="100" cy="100" r="60" fill="none" stroke="#cbbfa8"/><path d="M68 108c-4-28 30-44 52-30 18 12 14 40-8 48-22 7-42 0-44-18z" fill="url(#sa)"/><path d="M78 100q22-26 52-8" fill="none" stroke="#f6d08f" stroke-width="3" stroke-linecap="round"/><g fill="#4d6b2f"><path d="M118 122q20-14 32 0q-18 14-32 0z"/><path d="M82 78q-20-2-22-18q20-2 22 18z"/></g><g fill="#8f2a20"><circle cx="112" cy="72" r="6"/><circle cx="126" cy="80" r="4"/><circle cx="66" cy="126" r="4"/></g></svg></div>
 <div class="menu"><div><b>Roast pumpkin</b><i>Sage, brown butter · €14</i></div><div><b>Sea bass</b><i>Fennel, lemon · €23</i></div><div><b>Pear tart</b><i>Vanilla cream · €9</i></div></div></div></div>
-Zalvora, restaurant</a><a href="barber.html"><div class="browser" aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
+Zalvora, restaurant</a><a href="#barber"><div class="browser" aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
 <div class="scr barber"><div class="mn"><b class="logo">Brumvik Barber</b><span>Prices Hours Book</span></div>
 <div class="main"><div class="big"><strong>Sharp<br>cuts.<br><em>No fuss.</em></strong><span class="sq">Book a chair</span></div>
 <div class="list"><div><b>Haircut</b><i>€28</i></div><div><b>Skin fade</b><i>€32</i></div><div><b>Beard trim</b><i>€18</i></div><div><b>Cut and beard</b><i>€42</i></div></div></div></div></div>
-Brumvik Barber, barber shop</a><a href="builder.html"><div class="browser" aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
+Brumvik Barber, barber shop</a><a href="#builder"><div class="browser" aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
 <div class="scr builder"><div class="mn"><b class="logo">Drevano Build</b><span>Services Process Quote</span></div>
 <div class="main"><strong>Built to<br>last.</strong><span class="sq">Request a quote</span></div>
 <div class="plan"><svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMax meet"><g stroke="#ffffff" opacity=".09"><path d="M0 30H600M0 70H600M0 110H600M0 150H600M60 0V190M140 0V190M220 0V190M300 0V190M380 0V190M460 0V190M540 0V190"/></g><g fill="none" stroke="#dbe9ee" stroke-width="2"><path d="M40 170H560M120 170V76H330V170M330 170V40H480V170M108 76H342M318 40H492"/><path d="M142 96h70v74M142 96v74M177 96v74M236 100h72v40h-72zM272 100v40M354 62h102v36H354zM388 62v36M422 62v36M354 118h44v52M354 118v52M416 118h40v30h-40z"/><circle cx="70" cy="118" r="22"/><path d="M70 140v30M522 170v-44"/><circle cx="522" cy="108" r="20"/></g><g stroke="#ffc94a" stroke-width="1.5" fill="none"><path d="M120 24H480M120 18v12M330 18v12M480 18v12"/></g></svg></div>
 <div class="foot"><div>Extensions</div><div>Kitchens</div><div>Roofing</div></div></div></div>
-Drevano Build, construction</a></div></section><section class="in lime"><h2>Need a website?</h2><p class="lead">A new one is €500. Tell me about your business and we'll figure out what you need.</p><a class="btn" href="pricing.html">See prices</a></section></main>
-<footer>© 2026 Maxim Treur</footer></body></html>
+Drevano Build, construction</a></div></section><section class="in lime"><h2>Need a website?</h2><p class="lead">A new one is €500. Tell me about your business and we'll figure out what you need.</p><a class="btn" href="#pricing">See prices</a></section></main>
+<footer>© 2026 Maxim Treur</footer></template>
+<template id="p-work"><style>*{box-sizing:border-box}
+:host{color-scheme:light;--red:#ff4f2b;--ink:#14110f;--sky:#bfe3ff;--lime:#d8f55a;--white:#fffdf8}
+:host{display:block;margin:0;background:var(--white);color:var(--ink);font:18px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+nav,.in,footer{padding-left:max(20px,calc((100% - 1040px)/2),env(safe-area-inset-left,0px));padding-right:max(20px,calc((100% - 1040px)/2),env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:18px;background:var(--red);font-weight:700}
+nav b{margin-right:auto}nav a{color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--ink)}
+h1,h2{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;line-height:.98;letter-spacing:-.035em;margin:0 0 .35em}
+h1{font-size:clamp(3.4rem,12vw,8.5rem)}h2{font-size:clamp(2rem,5vw,3.4rem)}
+a{color:var(--ink);text-underline-offset:4px}p,ul,ol{margin:0 0 1em;max-width:54ch}
+.in{padding-block:64px}.red{background:var(--red)}.sky{background:var(--sky)}.lime{background:var(--lime)}
+.dark{background:var(--ink);color:var(--white)}
+.lead{font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;max-width:34ch}
+.btn{display:inline-block;margin:14px 14px 0 0;padding:14px 24px;background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--white);transition:transform .15s,box-shadow .15s}
+.btn.alt{background:var(--white);color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}
+.shots a{display:block;text-decoration:none;font-weight:700;transform:rotate(-2.5deg);transition:transform .25s}
+.shots a:nth-child(2){transform:rotate(2deg) translateY(22px)}.shots a:nth-child(3){transform:rotate(-1deg)}
+.shots a:hover{transform:rotate(0) translateY(-6px)}
+.browser{margin:0 0 12px;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.project{display:block;margin-bottom:8px}
+.price{display:block;font:800 clamp(4.5rem,16vw,10rem)/1 "Bricolage Grotesque",Impact,sans-serif;letter-spacing:-.05em}
+footer{padding-block:28px;background:var(--ink);color:var(--white)}
+@media(max-width:700px){.shots{grid-template-columns:1fr;gap:40px}.shots a:nth-child(2){transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* concept screens: sized in cqw so they scale like a screenshot */
+.browser{container-type:inline-size;overflow:hidden;background:#dfe0e6}
+.bar{display:flex;gap:6px;padding:9px 13px}.bar u{width:9px;height:9px;border-radius:50%;background:#a9acb8}
+.scr{aspect-ratio:16/11;font-size:1.7cqw;line-height:1.45;display:flex;flex-direction:column;overflow:hidden}
+.mn{display:flex;justify-content:space-between;align-items:center;gap:2em;padding:2em 3.4em;font-size:.95em}
+.mn span{opacity:.75;word-spacing:1.4em}
+.resto{background:radial-gradient(circle at 80% 45%,#7a4a24 0,#2b1b10 32%,#120e0a 70%);color:#f4ead9;font-family:"Plus Jakarta Sans",sans-serif}
+.resto .logo{font:italic 300 1.7em Fraunces,Georgia,serif}
+.resto .main{flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:0 3.4em}
+.resto strong{display:block;font:300 5.4em/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.resto em{color:#e2a864}
+.resto .pill{display:inline-block;margin-top:2.2em;border:1px solid #e2a864;border-radius:99px;padding:.7em 1.8em}
+.resto svg{width:100%}
+.resto .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5em;padding:2em 3.4em 2.6em;border-top:1px solid #f4ead933}
+.resto .menu b{display:block;font:300 1.5em Fraunces,Georgia,serif}.resto .menu i{font-style:normal;opacity:.65;font-size:.9em}
+.barber{background:#0e0e0f;color:#eee9df}
+.barber .logo,.barber strong,.barber .list b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+.barber .logo{font-size:1.6em;letter-spacing:.14em}
+.barber .main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid #eee9df2e}
+.barber .big{padding:2em 3.4em;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2em}
+.barber strong{font-size:5.9em;line-height:1.04}
+.barber strong em{font-style:normal;color:transparent;-webkit-text-stroke:.012em #c9a46a}
+.barber .sq{background:#c9a46a;color:#0e0e0f;padding:.9em 2em;font-weight:800}
+.barber .list{border-left:1px solid #eee9df2e;padding:2.4em 3em;display:flex;flex-direction:column;justify-content:center}
+.barber .list div{display:flex;justify-content:space-between;gap:1em;padding:1.35em 0;border-bottom:1px solid #eee9df2e}
+.barber .list b{font-size:1.35em;letter-spacing:.06em}.barber .list i{font-style:normal;color:#c9a46a}
+.builder{background:#eceae4;color:#171a1c}
+.builder .logo{font-weight:800;font-size:1.4em;letter-spacing:-.03em}
+.builder .main{padding:1em 3.4em 0;display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
+.builder strong{font-size:5em;font-weight:800;letter-spacing:-.045em;line-height:1}
+.builder .sq{background:#171a1c;color:#fff;padding:.9em 1.8em;white-space:nowrap;font-weight:700}
+.builder .plan{flex:1;min-height:0;margin:2em 3.4em;background:#1d3b4a;display:flex}
+.builder .plan svg{width:100%;height:100%}
+.builder .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;padding:0 3.4em 2.4em}
+.builder .foot div{border-top:2px solid #171a1c;padding-top:.8em;font-weight:700}
+
+
+/* calmer, more professional */
+:host{--red:#10243f;--ink:#10243f;--sky:#eef2f7;--lime:#f6efe4;--white:#fff}
+nav{background:#10243f;color:#fff;font-weight:500}nav a{color:#c9d3e3}nav a[aria-current],nav a:hover{color:#fff;border-color:#f2b84b}
+.red{background:#10243f;color:#fff}.red a:not(.btn){color:#fff}
+h1{font-size:clamp(2.8rem,7vw,5rem);letter-spacing:-.025em}h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.in{padding-block:72px}.lead{font-size:clamp(1.15rem,2vw,1.35rem)}
+.btn,.btn.alt{box-shadow:none;border:1.5px solid #10243f;border-radius:8px;background:#10243f;color:#fff}
+.btn.alt{background:#fff;color:#10243f}.btn:hover{box-shadow:none;transform:translateY(-2px)}
+.red .btn{background:#f2b84b;border-color:#f2b84b;color:#10243f}.red .btn.alt{background:transparent;border-color:#fff8;color:#fff}
+.shots a,.shots a:nth-child(2),.shots a:nth-child(3){transform:none}.shots a:hover{transform:translateY(-6px)}
+.browser{border:1px solid #c8cfda;border-radius:10px;box-shadow:0 22px 40px -24px #10243f88}
+.price{font-size:clamp(3.6rem,10vw,6rem)}footer{background:#10243f}
+</style>
+<nav><b>Maxim Treur</b><a href="#home">Home</a><a href="#about">About me</a><a href="#work" aria-current="page">My work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a></nav>
+<main><section class="in red"><h1>My<br>work.</h1><p class="lead">These businesses don't exist. I made them up to practise and to show different styles.</p></section><section class="in sky"><div class="project"><h2>Zalvora, restaurant</h2><p>I wanted this one to feel like dinner by candlelight, so I went for warm colours. The reservation button is easy to find.</p><p><a class="btn" href="#restaurant">Open the website</a></p></div><div class="browser" aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
+<div class="scr resto"><div class="mn"><b class="logo">Zalvora</b><span>Menu Story Reserve</span></div>
+<div class="main"><div><strong>Slow food,<br><em>warm evenings.</em></strong><span class="pill">Reserve a table</span></div>
+<svg viewBox="0 0 200 200"><defs><radialGradient id="pl" cx=".4" cy=".35"><stop offset=".6" stop-color="#f7f1e6"/><stop offset="1" stop-color="#b9ad98"/></radialGradient><radialGradient id="sa" cx=".4" cy=".35"><stop offset="0" stop-color="#e9a04a"/><stop offset="1" stop-color="#6e2c12"/></radialGradient></defs><circle cx="108" cy="110" r="84" fill="#000" opacity=".35"/><circle cx="100" cy="100" r="84" fill="url(#pl)"/><circle cx="100" cy="100" r="60" fill="none" stroke="#cbbfa8"/><path d="M68 108c-4-28 30-44 52-30 18 12 14 40-8 48-22 7-42 0-44-18z" fill="url(#sa)"/><path d="M78 100q22-26 52-8" fill="none" stroke="#f6d08f" stroke-width="3" stroke-linecap="round"/><g fill="#4d6b2f"><path d="M118 122q20-14 32 0q-18 14-32 0z"/><path d="M82 78q-20-2-22-18q20-2 22 18z"/></g><g fill="#8f2a20"><circle cx="112" cy="72" r="6"/><circle cx="126" cy="80" r="4"/><circle cx="66" cy="126" r="4"/></g></svg></div>
+<div class="menu"><div><b>Roast pumpkin</b><i>Sage, brown butter · €14</i></div><div><b>Sea bass</b><i>Fennel, lemon · €23</i></div><div><b>Pear tart</b><i>Vanilla cream · €9</i></div></div></div></div>
+</section><section class="in lime"><div class="project"><h2>Brumvik Barber, barber shop</h2><p>A barber shop doesn't need much text. I put the prices right there so you can see them straight away.</p><p><a class="btn" href="#barber">Open the website</a></p></div><div class="browser" aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
+<div class="scr barber"><div class="mn"><b class="logo">Brumvik Barber</b><span>Prices Hours Book</span></div>
+<div class="main"><div class="big"><strong>Sharp<br>cuts.<br><em>No fuss.</em></strong><span class="sq">Book a chair</span></div>
+<div class="list"><div><b>Haircut</b><i>€28</i></div><div><b>Skin fade</b><i>€32</i></div><div><b>Beard trim</b><i>€18</i></div><div><b>Cut and beard</b><i>€42</i></div></div></div></div></div>
+</section><section class="in "><div class="project"><h2>Drevano Build, construction</h2><p>For a builder I drew a house like a floor plan. The main button asks for a quote.</p><p><a class="btn" href="#builder">Open the website</a></p></div><div class="browser" aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
+<div class="scr builder"><div class="mn"><b class="logo">Drevano Build</b><span>Services Process Quote</span></div>
+<div class="main"><strong>Built to<br>last.</strong><span class="sq">Request a quote</span></div>
+<div class="plan"><svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMax meet"><g stroke="#ffffff" opacity=".09"><path d="M0 30H600M0 70H600M0 110H600M0 150H600M60 0V190M140 0V190M220 0V190M300 0V190M380 0V190M460 0V190M540 0V190"/></g><g fill="none" stroke="#dbe9ee" stroke-width="2"><path d="M40 170H560M120 170V76H330V170M330 170V40H480V170M108 76H342M318 40H492"/><path d="M142 96h70v74M142 96v74M177 96v74M236 100h72v40h-72zM272 100v40M354 62h102v36H354zM388 62v36M422 62v36M354 118h44v52M354 118v52M416 118h40v30h-40z"/><circle cx="70" cy="118" r="22"/><path d="M70 140v30M522 170v-44"/><circle cx="522" cy="108" r="20"/></g><g stroke="#ffc94a" stroke-width="1.5" fill="none"><path d="M120 24H480M120 18v12M330 18v12M480 18v12"/></g></svg></div>
+<div class="foot"><div>Extensions</div><div>Kitchens</div><div>Roofing</div></div></div></div>
+</section></main>
+<footer>© 2026 Maxim Treur</footer></template>
+<template id="p-pricing"><style>*{box-sizing:border-box}
+:host{color-scheme:light;--red:#ff4f2b;--ink:#14110f;--sky:#bfe3ff;--lime:#d8f55a;--white:#fffdf8}
+:host{display:block;margin:0;background:var(--white);color:var(--ink);font:18px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+nav,.in,footer{padding-left:max(20px,calc((100% - 1040px)/2),env(safe-area-inset-left,0px));padding-right:max(20px,calc((100% - 1040px)/2),env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:18px;background:var(--red);font-weight:700}
+nav b{margin-right:auto}nav a{color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--ink)}
+h1,h2{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;line-height:.98;letter-spacing:-.035em;margin:0 0 .35em}
+h1{font-size:clamp(3.4rem,12vw,8.5rem)}h2{font-size:clamp(2rem,5vw,3.4rem)}
+a{color:var(--ink);text-underline-offset:4px}p,ul,ol{margin:0 0 1em;max-width:54ch}
+.in{padding-block:64px}.red{background:var(--red)}.sky{background:var(--sky)}.lime{background:var(--lime)}
+.dark{background:var(--ink);color:var(--white)}
+.lead{font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;max-width:34ch}
+.btn{display:inline-block;margin:14px 14px 0 0;padding:14px 24px;background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--white);transition:transform .15s,box-shadow .15s}
+.btn.alt{background:var(--white);color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}
+.shots a{display:block;text-decoration:none;font-weight:700;transform:rotate(-2.5deg);transition:transform .25s}
+.shots a:nth-child(2){transform:rotate(2deg) translateY(22px)}.shots a:nth-child(3){transform:rotate(-1deg)}
+.shots a:hover{transform:rotate(0) translateY(-6px)}
+.browser{margin:0 0 12px;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.project{display:block;margin-bottom:8px}
+.price{display:block;font:800 clamp(4.5rem,16vw,10rem)/1 "Bricolage Grotesque",Impact,sans-serif;letter-spacing:-.05em}
+footer{padding-block:28px;background:var(--ink);color:var(--white)}
+@media(max-width:700px){.shots{grid-template-columns:1fr;gap:40px}.shots a:nth-child(2){transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* concept screens: sized in cqw so they scale like a screenshot */
+.browser{container-type:inline-size;overflow:hidden;background:#dfe0e6}
+.bar{display:flex;gap:6px;padding:9px 13px}.bar u{width:9px;height:9px;border-radius:50%;background:#a9acb8}
+.scr{aspect-ratio:16/11;font-size:1.7cqw;line-height:1.45;display:flex;flex-direction:column;overflow:hidden}
+.mn{display:flex;justify-content:space-between;align-items:center;gap:2em;padding:2em 3.4em;font-size:.95em}
+.mn span{opacity:.75;word-spacing:1.4em}
+.resto{background:radial-gradient(circle at 80% 45%,#7a4a24 0,#2b1b10 32%,#120e0a 70%);color:#f4ead9;font-family:"Plus Jakarta Sans",sans-serif}
+.resto .logo{font:italic 300 1.7em Fraunces,Georgia,serif}
+.resto .main{flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:0 3.4em}
+.resto strong{display:block;font:300 5.4em/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.resto em{color:#e2a864}
+.resto .pill{display:inline-block;margin-top:2.2em;border:1px solid #e2a864;border-radius:99px;padding:.7em 1.8em}
+.resto svg{width:100%}
+.resto .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5em;padding:2em 3.4em 2.6em;border-top:1px solid #f4ead933}
+.resto .menu b{display:block;font:300 1.5em Fraunces,Georgia,serif}.resto .menu i{font-style:normal;opacity:.65;font-size:.9em}
+.barber{background:#0e0e0f;color:#eee9df}
+.barber .logo,.barber strong,.barber .list b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+.barber .logo{font-size:1.6em;letter-spacing:.14em}
+.barber .main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid #eee9df2e}
+.barber .big{padding:2em 3.4em;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2em}
+.barber strong{font-size:5.9em;line-height:1.04}
+.barber strong em{font-style:normal;color:transparent;-webkit-text-stroke:.012em #c9a46a}
+.barber .sq{background:#c9a46a;color:#0e0e0f;padding:.9em 2em;font-weight:800}
+.barber .list{border-left:1px solid #eee9df2e;padding:2.4em 3em;display:flex;flex-direction:column;justify-content:center}
+.barber .list div{display:flex;justify-content:space-between;gap:1em;padding:1.35em 0;border-bottom:1px solid #eee9df2e}
+.barber .list b{font-size:1.35em;letter-spacing:.06em}.barber .list i{font-style:normal;color:#c9a46a}
+.builder{background:#eceae4;color:#171a1c}
+.builder .logo{font-weight:800;font-size:1.4em;letter-spacing:-.03em}
+.builder .main{padding:1em 3.4em 0;display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
+.builder strong{font-size:5em;font-weight:800;letter-spacing:-.045em;line-height:1}
+.builder .sq{background:#171a1c;color:#fff;padding:.9em 1.8em;white-space:nowrap;font-weight:700}
+.builder .plan{flex:1;min-height:0;margin:2em 3.4em;background:#1d3b4a;display:flex}
+.builder .plan svg{width:100%;height:100%}
+.builder .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;padding:0 3.4em 2.4em}
+.builder .foot div{border-top:2px solid #171a1c;padding-top:.8em;font-weight:700}
+
+
+/* calmer, more professional */
+:host{--red:#10243f;--ink:#10243f;--sky:#eef2f7;--lime:#f6efe4;--white:#fff}
+nav{background:#10243f;color:#fff;font-weight:500}nav a{color:#c9d3e3}nav a[aria-current],nav a:hover{color:#fff;border-color:#f2b84b}
+.red{background:#10243f;color:#fff}.red a:not(.btn){color:#fff}
+h1{font-size:clamp(2.8rem,7vw,5rem);letter-spacing:-.025em}h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.in{padding-block:72px}.lead{font-size:clamp(1.15rem,2vw,1.35rem)}
+.btn,.btn.alt{box-shadow:none;border:1.5px solid #10243f;border-radius:8px;background:#10243f;color:#fff}
+.btn.alt{background:#fff;color:#10243f}.btn:hover{box-shadow:none;transform:translateY(-2px)}
+.red .btn{background:#f2b84b;border-color:#f2b84b;color:#10243f}.red .btn.alt{background:transparent;border-color:#fff8;color:#fff}
+.shots a,.shots a:nth-child(2),.shots a:nth-child(3){transform:none}.shots a:hover{transform:translateY(-6px)}
+.browser{border:1px solid #c8cfda;border-radius:10px;box-shadow:0 22px 40px -24px #10243f88}
+.price{font-size:clamp(3.6rem,10vw,6rem)}footer{background:#10243f}
+</style>
+<nav><b>Maxim Treur</b><a href="#home">Home</a><a href="#about">About me</a><a href="#work">My work</a><a href="#pricing" aria-current="page">Prices</a><a href="#contact">Contact</a></nav>
+<main><section class="in red"><h1>Prices.</h1></section><section class="in lime"><h2>A new website</h2><span class="price">€500</span><p class="lead">One website for your business, designed and built by me.</p></section><section class="in sky"><h2>Maintenance</h2><span class="price">€300</span><p class="lead">Per session, only when you need something updated.</p><a class="btn" href="#contact">Ask me anything</a></section><section class="in"><h2>How we'd do it</h2><ol class="lead"><li>You tell me about your business.</li><li>We agree on what you need.</li><li>I design and build the site.</li><li>You tell me what you think, and then it goes live.</li></ol></section></main>
+<footer>© 2026 Maxim Treur</footer></template>
+<template id="p-contact"><style>*{box-sizing:border-box}
+:host{color-scheme:light;--red:#ff4f2b;--ink:#14110f;--sky:#bfe3ff;--lime:#d8f55a;--white:#fffdf8}
+:host{display:block;margin:0;background:var(--white);color:var(--ink);font:18px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+nav,.in,footer{padding-left:max(20px,calc((100% - 1040px)/2),env(safe-area-inset-left,0px));padding-right:max(20px,calc((100% - 1040px)/2),env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:18px;background:var(--red);font-weight:700}
+nav b{margin-right:auto}nav a{color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--ink)}
+h1,h2{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;line-height:.98;letter-spacing:-.035em;margin:0 0 .35em}
+h1{font-size:clamp(3.4rem,12vw,8.5rem)}h2{font-size:clamp(2rem,5vw,3.4rem)}
+a{color:var(--ink);text-underline-offset:4px}p,ul,ol{margin:0 0 1em;max-width:54ch}
+.in{padding-block:64px}.red{background:var(--red)}.sky{background:var(--sky)}.lime{background:var(--lime)}
+.dark{background:var(--ink);color:var(--white)}
+.lead{font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;max-width:34ch}
+.btn{display:inline-block;margin:14px 14px 0 0;padding:14px 24px;background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--white);transition:transform .15s,box-shadow .15s}
+.btn.alt{background:var(--white);color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}
+.shots a{display:block;text-decoration:none;font-weight:700;transform:rotate(-2.5deg);transition:transform .25s}
+.shots a:nth-child(2){transform:rotate(2deg) translateY(22px)}.shots a:nth-child(3){transform:rotate(-1deg)}
+.shots a:hover{transform:rotate(0) translateY(-6px)}
+.browser{margin:0 0 12px;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.project{display:block;margin-bottom:8px}
+.price{display:block;font:800 clamp(4.5rem,16vw,10rem)/1 "Bricolage Grotesque",Impact,sans-serif;letter-spacing:-.05em}
+footer{padding-block:28px;background:var(--ink);color:var(--white)}
+@media(max-width:700px){.shots{grid-template-columns:1fr;gap:40px}.shots a:nth-child(2){transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* concept screens: sized in cqw so they scale like a screenshot */
+.browser{container-type:inline-size;overflow:hidden;background:#dfe0e6}
+.bar{display:flex;gap:6px;padding:9px 13px}.bar u{width:9px;height:9px;border-radius:50%;background:#a9acb8}
+.scr{aspect-ratio:16/11;font-size:1.7cqw;line-height:1.45;display:flex;flex-direction:column;overflow:hidden}
+.mn{display:flex;justify-content:space-between;align-items:center;gap:2em;padding:2em 3.4em;font-size:.95em}
+.mn span{opacity:.75;word-spacing:1.4em}
+.resto{background:radial-gradient(circle at 80% 45%,#7a4a24 0,#2b1b10 32%,#120e0a 70%);color:#f4ead9;font-family:"Plus Jakarta Sans",sans-serif}
+.resto .logo{font:italic 300 1.7em Fraunces,Georgia,serif}
+.resto .main{flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:0 3.4em}
+.resto strong{display:block;font:300 5.4em/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.resto em{color:#e2a864}
+.resto .pill{display:inline-block;margin-top:2.2em;border:1px solid #e2a864;border-radius:99px;padding:.7em 1.8em}
+.resto svg{width:100%}
+.resto .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5em;padding:2em 3.4em 2.6em;border-top:1px solid #f4ead933}
+.resto .menu b{display:block;font:300 1.5em Fraunces,Georgia,serif}.resto .menu i{font-style:normal;opacity:.65;font-size:.9em}
+.barber{background:#0e0e0f;color:#eee9df}
+.barber .logo,.barber strong,.barber .list b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+.barber .logo{font-size:1.6em;letter-spacing:.14em}
+.barber .main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid #eee9df2e}
+.barber .big{padding:2em 3.4em;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2em}
+.barber strong{font-size:5.9em;line-height:1.04}
+.barber strong em{font-style:normal;color:transparent;-webkit-text-stroke:.012em #c9a46a}
+.barber .sq{background:#c9a46a;color:#0e0e0f;padding:.9em 2em;font-weight:800}
+.barber .list{border-left:1px solid #eee9df2e;padding:2.4em 3em;display:flex;flex-direction:column;justify-content:center}
+.barber .list div{display:flex;justify-content:space-between;gap:1em;padding:1.35em 0;border-bottom:1px solid #eee9df2e}
+.barber .list b{font-size:1.35em;letter-spacing:.06em}.barber .list i{font-style:normal;color:#c9a46a}
+.builder{background:#eceae4;color:#171a1c}
+.builder .logo{font-weight:800;font-size:1.4em;letter-spacing:-.03em}
+.builder .main{padding:1em 3.4em 0;display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
+.builder strong{font-size:5em;font-weight:800;letter-spacing:-.045em;line-height:1}
+.builder .sq{background:#171a1c;color:#fff;padding:.9em 1.8em;white-space:nowrap;font-weight:700}
+.builder .plan{flex:1;min-height:0;margin:2em 3.4em;background:#1d3b4a;display:flex}
+.builder .plan svg{width:100%;height:100%}
+.builder .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;padding:0 3.4em 2.4em}
+.builder .foot div{border-top:2px solid #171a1c;padding-top:.8em;font-weight:700}
+
+
+/* calmer, more professional */
+:host{--red:#10243f;--ink:#10243f;--sky:#eef2f7;--lime:#f6efe4;--white:#fff}
+nav{background:#10243f;color:#fff;font-weight:500}nav a{color:#c9d3e3}nav a[aria-current],nav a:hover{color:#fff;border-color:#f2b84b}
+.red{background:#10243f;color:#fff}.red a:not(.btn){color:#fff}
+h1{font-size:clamp(2.8rem,7vw,5rem);letter-spacing:-.025em}h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.in{padding-block:72px}.lead{font-size:clamp(1.15rem,2vw,1.35rem)}
+.btn,.btn.alt{box-shadow:none;border:1.5px solid #10243f;border-radius:8px;background:#10243f;color:#fff}
+.btn.alt{background:#fff;color:#10243f}.btn:hover{box-shadow:none;transform:translateY(-2px)}
+.red .btn{background:#f2b84b;border-color:#f2b84b;color:#10243f}.red .btn.alt{background:transparent;border-color:#fff8;color:#fff}
+.shots a,.shots a:nth-child(2),.shots a:nth-child(3){transform:none}.shots a:hover{transform:translateY(-6px)}
+.browser{border:1px solid #c8cfda;border-radius:10px;box-shadow:0 22px 40px -24px #10243f88}
+.price{font-size:clamp(3.6rem,10vw,6rem)}footer{background:#10243f}
+</style>
+<nav><b>Maxim Treur</b><a href="#home">Home</a><a href="#about">About me</a><a href="#work">My work</a><a href="#pricing">Prices</a><a href="#contact" aria-current="page">Contact</a></nav>
+<main><section class="in red"><h1>Say<br>hi.</h1><p class="lead">Tell me what your business does and what you're looking for.</p></section><section class="in dark"><h2>Email</h2><p class="lead">maximtreur9@gmail.com</p><h2>Phone and WhatsApp</h2><p class="lead">+31 6 16152736</p><a class="btn alt" href="https://wa.me/31616152736">Open WhatsApp</a></section></main>
+<footer>© 2026 Maxim Treur</footer></template>
+<template id="p-restaurant"><style>*{box-sizing:border-box}html{scroll-behavior:smooth}:host{display:block;margin:0;font:17px/1.65 Inter,system-ui,sans-serif}
+.back{display:block;padding:8px 16px;background:#ffd25a;color:#14110f;font:700 13px/1.4 system-ui;text-align:center}
+header,section,footer{padding-inline:max(22px,calc((100% - 1040px)/2))}section{padding-block:80px;scroll-margin-top:10px}
+header{display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:22px;align-items:center}header b{margin-right:auto;font-size:1.5rem}header a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h1{font-size:clamp(3rem,9vw,6.2rem)}h2{font-size:clamp(2rem,5vw,3rem)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}svg{width:100%;height:auto}
+.btn,button{display:inline-block;border:0;padding:15px 26px;font:700 1rem Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+form{display:grid;gap:14px;max-width:460px}label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+input,select,textarea{width:100%;padding:13px;font:inherit;border:1px solid #8886;background:#fff;color:#111}
+.line{display:flex;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid #8884}.line small{display:block;opacity:.7}
+footer{padding-block:34px;font-size:.9rem;opacity:.8}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}section{padding-block:54px}}
+
+:host{display:block;background:#140f0b;color:#f4ead9}h1,h2,header b{font-family:Fraunces,Georgia,serif;font-weight:300}em{color:#e2a864}
+.hero{background:radial-gradient(circle at 75% 45%,#7a4a24,#2b1b10 35%,#140f0b 70%)}.btn,button{background:#e2a864;color:#140f0b;border-radius:99px}
+.cream{background:#f4ead9;color:#2b1b10}details{border-bottom:1px solid #8886}summary{cursor:pointer;font:300 2rem Fraunces,serif;padding:16px 0}header{background:#140f0bdd}.card{background:#2b1b10;color:#f4ead9;text-align:center}h3{font:300 1.7rem Fraunces,serif}.plate{animation:spin 60s linear infinite}@keyframes spin{to{rotate:360deg}}header{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+h2,.hero-art{animation:none}section>*{min-width:0}
+h1,h1+p,h1~.btn,.art{animation:up .9s ease both}h1+p{animation-delay:.15s}h1~.btn{animation-delay:.3s}.art{animation-delay:.2s}
+@keyframes up{from{transform:translateY(28px)}to{transform:none}}
+.btn,button{transition:transform .2s,filter .2s}.btn:hover,button:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.line{transition:padding .2s}.line:hover{padding-inline:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.card{padding:26px;border-radius:18px;transition:transform .25s}.card:hover{transform:translateY(-8px)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}header{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pic{position:relative}.pic>svg{display:block}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px}
+</style>
+<a class="back" href="#work">I made this demo especially for my portfolio. The business is made up. A real website, with real photos, your own texts and extra features, can look much better. ← Back</a>
+<header><b><i>Zalvora</i></b><a href="#menu">Menu</a><a href="#story">Story</a><a href="#book">Reserve</a></header>
+<section class="hero two"><div><h1>Slow food,<br><em>warm evenings.</em></h1><p>A small kitchen cooking with the seasons. Pull up a chair and stay a while.</p><a class="btn" href="#book">Reserve a table</a></div><div class="pic"><svg class="art plate" viewBox="0 0 200 200"><defs><radialGradient id="pl" cx=".4" cy=".35"><stop offset=".6" stop-color="#f7f1e6"/><stop offset="1" stop-color="#b9ad98"/></radialGradient><radialGradient id="sa" cx=".4" cy=".35"><stop offset="0" stop-color="#e9a04a"/><stop offset="1" stop-color="#6e2c12"/></radialGradient></defs><circle cx="108" cy="110" r="84" fill="#000" opacity=".35"/><circle cx="100" cy="100" r="84" fill="url(#pl)"/><circle cx="100" cy="100" r="60" fill="none" stroke="#cbbfa8"/><path d="M68 108c-4-28 30-44 52-30 18 12 14 40-8 48-22 7-42 0-44-18z" fill="url(#sa)"/><path d="M78 100q22-26 52-8" fill="none" stroke="#f6d08f" stroke-width="3" stroke-linecap="round"/><g fill="#4d6b2f"><path d="M118 122q20-14 32 0q-18 14-32 0z"/><path d="M82 78q-20-2-22-18q20-2 22 18z"/></g><g fill="#8f2a20"><circle cx="112" cy="72" r="6"/><circle cx="126" cy="80" r="4"/><circle cx="66" cy="126" r="4"/></g></svg><img src="food.jpg" alt="A dish at Zalvora" onerror="this.remove()"></div></section>
+<section class="cream"><h2>Tonight's favourites</h2><div class="cards"><div class="card"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#fffaf0"/><circle cx="100" cy="100" r="68" fill="none" stroke="#d8ccb4" stroke-width="2"/><path d="M55 115q10-65 75-55q35 30 0 75q-45 30-75-20z" fill="#d9822b"/><path d="M75 105q25-30 60-15" stroke="#ffd58a" stroke-width="6" fill="none" stroke-linecap="round"/></svg><h3>Roast pumpkin</h3><p>Sage and brown butter</p></div><div class="card"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#fffaf0"/><circle cx="100" cy="100" r="68" fill="none" stroke="#d8ccb4" stroke-width="2"/><path d="M45 100q45-45 95 0q-50 45-95 0zM135 100l30-25v50z" fill="#c9c4b4"/><circle cx="72" cy="94" r="5" fill="#222"/><path d="M60 145q40 18 80 0" stroke="#6b8a3a" stroke-width="7" fill="none"/></svg><h3>Sea bass</h3><p>Fennel and lemon</p></div><div class="card"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#fffaf0"/><circle cx="100" cy="100" r="68" fill="none" stroke="#d8ccb4" stroke-width="2"/><path d="M100 48c22 28 48 45 48 75a48 40 0 0 1-96 0c0-30 26-47 48-75z" fill="#e3b866"/><path d="M100 48q2-18 16-24" stroke="#5a3d20" stroke-width="6" fill="none"/></svg><h3>Pear tart</h3><p>Vanilla cream</p></div></div></section>
+<section id="menu"><h2>This season's menu</h2><details open><summary>To start</summary><div class="line"><div><b>Burrata</b><small>Roasted tomato, basil oil</small></div><b>€12</b></div><div class="line"><div><b>Onion soup</b><small>Thyme, aged cheese</small></div><b>€10</b></div></details><details open><summary>Mains</summary><div class="line"><div><b>Roast pumpkin</b><small>Sage, brown butter</small></div><b>€14</b></div><div class="line"><div><b>Sea bass</b><small>Fennel, lemon</small></div><b>€23</b></div><div class="line"><div><b>Braised beef</b><small>Red wine, mash</small></div><b>€25</b></div></details><details><summary>Dessert</summary><div class="line"><div><b>Pear tart</b><small>Vanilla cream</small></div><b>€9</b></div><div class="line"><div><b>Chocolate mousse</b><small>Sea salt</small></div><b>€8</b></div></details></section>
+<section id="story" class="two"><h2>Cooked slowly,<br><em>served simply.</em></h2><p>We keep the menu short and change it when the seasons do. What grows now is what ends up on your plate.</p></section>
+<section class="hero two" id="book"><div><h2>Reserve a table</h2><p>Wednesday to Sunday, 17:00 to 23:00.</p></div><form><label>Name<input type="text" required></label><label>Date<input type="date" required></label><label>Guests<select><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><button>Reserve</button><output></output></form></section>
+<footer>Zalvora · Example Street 1 · Wed–Sun from 17:00</footer>
+
+<a href="#home" style="position:fixed;z-index:20;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:14px 20px;border-radius:99px;background:#ffd25a;color:#14110f;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px #0007">← Back to Maxim's site</a>
+</template>
+<template id="p-barber"><style>*{box-sizing:border-box}html{scroll-behavior:smooth}:host{display:block;margin:0;font:17px/1.65 Inter,system-ui,sans-serif}
+.back{display:block;padding:8px 16px;background:#ffd25a;color:#14110f;font:700 13px/1.4 system-ui;text-align:center}
+header,section,footer{padding-inline:max(22px,calc((100% - 1040px)/2))}section{padding-block:80px;scroll-margin-top:10px}
+header{display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:22px;align-items:center}header b{margin-right:auto;font-size:1.5rem}header a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h1{font-size:clamp(3rem,9vw,6.2rem)}h2{font-size:clamp(2rem,5vw,3rem)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}svg{width:100%;height:auto}
+.btn,button{display:inline-block;border:0;padding:15px 26px;font:700 1rem Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+form{display:grid;gap:14px;max-width:460px}label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+input,select,textarea{width:100%;padding:13px;font:inherit;border:1px solid #8886;background:#fff;color:#111}
+.line{display:flex;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid #8884}.line small{display:block;opacity:.7}
+footer{padding-block:34px;font-size:.9rem;opacity:.8}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}section{padding-block:54px}}
+
+:host{display:block;background:#0e0e0f;color:#eee9df}h1,h2,h3,header b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+h1{font-size:clamp(3.8rem,13vw,9rem);line-height:1}h1 em{font-style:normal;color:#c9a46a}
+.btn,button{background:#c9a46a;color:#0e0e0f;text-transform:uppercase}.gold{background:#c9a46a;color:#0e0e0f}
+.pole{height:18px;background:repeating-linear-gradient(45deg,#c9a46a 0 18px,#0e0e0f 18px 36px,#eee9df 36px 54px,#0e0e0f 54px 72px)}header{background:#0e0e0fdd}h1{font-size:clamp(3.6rem,9vw,7rem)}.card{border:1px solid #c9a46a66;border-radius:4px}h3{color:#c9a46a}.pole{animation:roll 3s linear infinite}@keyframes roll{to{background-position:101.8px 0}}header{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+h2,.hero-art{animation:none}section>*{min-width:0}
+h1,h1+p,h1~.btn,.art{animation:up .9s ease both}h1+p{animation-delay:.15s}h1~.btn{animation-delay:.3s}.art{animation-delay:.2s}
+@keyframes up{from{transform:translateY(28px)}to{transform:none}}
+.btn,button{transition:transform .2s,filter .2s}.btn:hover,button:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.line{transition:padding .2s}.line:hover{padding-inline:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.card{padding:26px;border-radius:18px;transition:transform .25s}.card:hover{transform:translateY(-8px)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}header{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pic{position:relative}.pic>svg{display:block}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px}
+</style>
+<a class="back" href="#work">I made this demo especially for my portfolio. The business is made up. A real website, with real photos, your own texts and extra features, can look much better. ← Back</a>
+<header><b>Brumvik Barber</b><a href="#prices">Prices</a><a href="#hours">Hours</a><a href="#book">Book</a></header>
+<section class="two"><div><h1>Sharp cuts.<br><em>No fuss.</em></h1><p>Walk in looking tired, walk out looking sorted.</p><a class="btn" href="#book">Book a chair</a></div><div class="pic"><svg class="art" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="#1b1a19"/><circle cx="200" cy="200" r="165" fill="none" stroke="#c9a46a" stroke-width="2" stroke-dasharray="3 9"/>
+<g fill="#c9a46a"><rect x="150" y="70" width="100" height="40" rx="18"/><rect x="135" y="112" width="130" height="120" rx="26"/><rect x="105" y="225" width="190" height="42" rx="18"/><rect x="185" y="265" width="30" height="60"/><ellipse cx="200" cy="332" rx="80" ry="18"/></g>
+<g stroke="#eee9df" stroke-width="14" stroke-linecap="round" fill="none"><path d="M108 190v42M292 190v42M250 300l45-25"/></g></svg><img src="barber.jpg" alt="Inside the barber shop" onerror="this.remove()"></div></section><div class="pole"></div>
+<section><h2>Why Brumvik</h2><div class="cards"><div class="card"><h3>On time</h3><p>Your slot is yours, so you are not left waiting.</p></div><div class="card"><h3>Honest</h3><p>The price on the list is the price you pay.</p></div><div class="card"><h3>Sharp</h3><p>Clippers, scissors and a hot towel to finish.</p></div></div></section>
+<section id="prices" class="two"><div><h2>Price list</h2><p>No surprises at the till.</p></div><div><div class="line"><div><b>Haircut</b><small>30 min</small></div><b>€28</b></div><div class="line"><div><b>Skin fade</b><small>45 min</small></div><b>€32</b></div><div class="line"><div><b>Beard trim</b><small>20 min</small></div><b>€18</b></div><div class="line"><div><b>Cut and beard</b><small>60 min</small></div><b>€42</b></div></div></section>
+<section id="hours" class="gold two"><h2>Opening hours</h2><div><div class="line"><div><b>Tuesday to Friday</b><small></small></div><b>9:00–19:00</b></div><div class="line"><div><b>Saturday</b><small></small></div><b>9:00–17:00</b></div><div class="line"><div><b>Sunday and Monday</b><small></small></div><b>Closed</b></div></div></section>
+<section id="book" class="two"><div><h2>Book a chair</h2><p>Pick a service and a time.</p></div><form><label>Name<input type="text" required></label><label>Service<select><option>Haircut</option><option>Skin fade</option><option>Beard trim</option><option>Cut and beard</option></select></label><label>Date<input type="date" required></label><label>Time<input type="time" required></label><button>Book</button><output></output></form></section>
+<footer>Brumvik Barber · Example Street 2</footer>
+
+<a href="#home" style="position:fixed;z-index:20;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:14px 20px;border-radius:99px;background:#ffd25a;color:#14110f;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px #0007">← Back to Maxim's site</a>
+</template>
+<template id="p-builder"><style>*{box-sizing:border-box}html{scroll-behavior:smooth}:host{display:block;margin:0;font:17px/1.65 Inter,system-ui,sans-serif}
+.back{display:block;padding:8px 16px;background:#ffd25a;color:#14110f;font:700 13px/1.4 system-ui;text-align:center}
+header,section,footer{padding-inline:max(22px,calc((100% - 1040px)/2))}section{padding-block:80px;scroll-margin-top:10px}
+header{display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:22px;align-items:center}header b{margin-right:auto;font-size:1.5rem}header a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h1{font-size:clamp(3rem,9vw,6.2rem)}h2{font-size:clamp(2rem,5vw,3rem)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}svg{width:100%;height:auto}
+.btn,button{display:inline-block;border:0;padding:15px 26px;font:700 1rem Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+form{display:grid;gap:14px;max-width:460px}label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+input,select,textarea{width:100%;padding:13px;font:inherit;border:1px solid #8886;background:#fff;color:#111}
+.line{display:flex;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid #8884}.line small{display:block;opacity:.7}
+footer{padding-block:34px;font-size:.9rem;opacity:.8}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}section{padding-block:54px}}
+
+:host{display:block;background:#eceae4;color:#171a1c}h1,h2{letter-spacing:-.045em;font-weight:800}.blue{background:#1d3b4a;color:#fff}
+.btn,button{background:#171a1c;color:#fff}.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}.services div{border-top:4px solid #171a1c;padding-top:16px}header{background:#eceae4dd}h1{font-size:clamp(3.4rem,8vw,6rem)}.services div{background:#fff;padding:24px;border-radius:0 0 16px 16px;transition:transform .25s}.services div:hover{transform:translateY(-8px)}header{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+h2,.hero-art{animation:none}section>*{min-width:0}
+h1,h1+p,h1~.btn,.art{animation:up .9s ease both}h1+p{animation-delay:.15s}h1~.btn{animation-delay:.3s}.art{animation-delay:.2s}
+@keyframes up{from{transform:translateY(28px)}to{transform:none}}
+.btn,button{transition:transform .2s,filter .2s}.btn:hover,button:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.line{transition:padding .2s}.line:hover{padding-inline:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.card{padding:26px;border-radius:18px;transition:transform .25s}.card:hover{transform:translateY(-8px)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}header{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pic{position:relative}.pic>svg{display:block}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px}
+</style>
+<a class="back" href="#work">I made this demo especially for my portfolio. The business is made up. A real website, with real photos, your own texts and extra features, can look much better. ← Back</a>
+<header><b>Drevano Build</b><a href="#services">Services</a><a href="#steps">Process</a><a href="#quote">Quote</a></header>
+<section class="two"><div><h1>Built to last.</h1><p>Extensions, kitchens and roofs, built with care for the house you already love.</p><a class="btn" href="#quote">Request a quote</a></div><div class="pic"><svg class="art" style="background:#1d3b4a;border-radius:18px;padding:18px;aspect-ratio:1/.8" viewBox="0 0 600 190" preserveAspectRatio="xMidYMid meet"><g stroke="#ffffff" opacity=".09"><path d="M0 30H600M0 70H600M0 110H600M0 150H600M60 0V190M140 0V190M220 0V190M300 0V190M380 0V190M460 0V190M540 0V190"/></g><g fill="none" stroke="#dbe9ee" stroke-width="2"><path d="M40 170H560M120 170V76H330V170M330 170V40H480V170M108 76H342M318 40H492"/><path d="M142 96h70v74M142 96v74M177 96v74M236 100h72v40h-72zM272 100v40M354 62h102v36H354zM388 62v36M422 62v36M354 118h44v52M354 118v52M416 118h40v30h-40z"/><circle cx="70" cy="118" r="22"/><path d="M70 140v30M522 170v-44"/><circle cx="522" cy="108" r="20"/></g><g stroke="#ffc94a" stroke-width="1.5" fill="none"><path d="M120 24H480M120 18v12M330 18v12M480 18v12"/></g></svg><img src="house.jpg" alt="A finished building project" onerror="this.remove()"></div></section>
+<section class="blue"><div class="cards"><div><h2>One team</h2><p>From first drawing to last coat of paint.</p></div><div><h2>Clear price</h2><p>You know the cost before we start.</p></div><div><h2>Tidy site</h2><p>We clean up at the end of each day.</p></div></div></section>
+<section id="services"><h2>What we build</h2><div class="services"><div><h3>Extensions</h3><p>More room downstairs or an extra floor, drawn to fit your home.</p></div><div><h3>Kitchens</h3><p>From taking out the old one to fitting the last handle.</p></div><div><h3>Roofing</h3><p>Repairs, insulation and full replacements.</p></div></div></section>
+<section id="steps" class="blue"><h2>How a project goes</h2><div class="line"><div><b>1. Visit</b><small>We look at your home and listen.</small></div><b></b></div><div class="line"><div><b>2. Quote</b><small>A clear price on paper.</small></div><b></b></div><div class="line"><div><b>3. Build</b><small>One point of contact until it is done.</small></div><b></b></div></section>
+<section id="quote" class="two"><div><h2>Request a quote</h2><p>Tell us what you have in mind.</p></div><form><label>Name<input type="text" required></label><label>Email<input type="email" required></label><label>Project<select><option>Extension</option><option>Kitchen</option><option>Roofing</option></select></label><label>Your plans<textarea rows="4"></textarea></label><button>Send request</button><output></output></form></section>
+<footer>Drevano Build · Example Street 3</footer>
+
+<a href="#home" style="position:fixed;z-index:20;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:14px 20px;border-radius:99px;background:#ffd25a;color:#14110f;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px #0007">← Back to Maxim's site</a>
+</template>
+<script>
+const PAGES=["home","work","pricing","contact","restaurant","barber","builder"];
+const app=document.getElementById("app");let current="",root;
+function show(){
+  const h=location.hash.slice(1)||"home";
+  const name=h==="about"?"home":PAGES.includes(h)?h:"home";
+  if(name!==current){
+    current=name;const host=document.createElement("div");root=host.attachShadow({mode:"open"});
+    root.append(document.getElementById("p-"+name).content.cloneNode(true));app.replaceChildren(host);scrollTo({top:0,behavior:"instant"});
+    root.querySelectorAll("img").forEach(i=>{i.onerror=()=>i.remove();i.src=i.getAttribute("src")});
+    root.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();f.querySelector("output").textContent="This is a demo, so nothing was sent. On a real website this would reach the business."}));
+    root.addEventListener("click",e=>{
+      const a=e.target.closest("a");if(!a)return;const id=(a.getAttribute("href")||"");
+      if(!id.startsWith("#"))return;const key=id.slice(1);
+      if(PAGES.includes(key))return;
+      const el=root.getElementById(key);if(el){e.preventDefault();el.scrollIntoView({behavior:"smooth"})}
+      else if(key==="about"){e.preventDefault();location.hash="about"}
+    });
+  }
+  if(h==="about")root.getElementById("about").scrollIntoView();
+}
+addEventListener("hashchange",show);show();
+</script>
+</body></html>
