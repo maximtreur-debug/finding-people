@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maxim Treur Websites</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Portfolio website of Maxim Treur, web designer. Shows three concept website designs, pricing, how he works and contact details. Deep navy with amber accents and large type.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Fraunces:ital,wght@0,300;1,300&family=Oswald:wght@600&display=swap">
+<style>
+/* one look: ink hero, paper sections, amber accent. layout: split hero with stacked screens, large case rows */
+:root{--ink:#0b1230;--ink2:#141d45;--paper:#f6f5f1;--white:#fff;--text:#10152b;--muted:#585f75;--soft:#b9c0da;--line:#dcdbd4;--amber:#ffc94a;--blue:#2a46c9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:17px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+.w{max-width:1140px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6vw,4.9rem);font-weight:800}
+h2{font-size:clamp(2rem,4.5vw,3.3rem);font-weight:800}h3{font-size:1.5rem}
+a{color:inherit}a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.dark{background:var(--ink);color:var(--white)}
+.hero-bg{background:radial-gradient(900px 600px at 85% 30%,#2a3c9b 0%,transparent 65%),var(--ink)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 30px;padding-block:22px;font-size:.95rem;font-weight:500}
+nav b{margin-right:auto;font-weight:800;font-size:1.15rem}nav b i{font-style:normal;color:var(--amber)}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--white)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:56px 110px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{color:var(--soft);font-size:1.15rem;max-width:44ch;margin-top:24px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-block;padding:15px 28px;border-radius:99px;font-weight:700;text-decoration:none;border:1.5px solid transparent;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.amber{background:var(--amber);color:var(--ink)}.ghost{border-color:#ffffff55;color:var(--white)}.solid{background:var(--ink);color:var(--white)}
+.stack{position:relative;aspect-ratio:1/1}
+.stack .browser{position:absolute;width:72%;box-shadow:0 40px 70px -20px #000b;animation:in .8s ease both}
+.stack .browser:nth-child(1){top:0;right:0}.stack .browser:nth-child(2){top:24%;left:0;animation-delay:.12s}.stack .browser:nth-child(3){bottom:0;right:2%;animation-delay:.24s}
+@keyframes in{from{transform:translateY(24px)}to{transform:none}}
+section{padding-block:110px;scroll-margin-top:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:60px}
+.head p{color:var(--muted);max-width:40ch}.dark .head p{color:var(--soft)}
+.case{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:80px}
+.case:first-of-type{margin-top:0}
+.case:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}.case:nth-of-type(even) .browser{order:2}
+.case p{color:var(--muted);margin-top:14px}
+.case ul{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}.case li{padding:11px 0;border-bottom:1px solid var(--line);font-weight:500}
+.case .browser{box-shadow:0 40px 60px -35px #0b123099;transition:transform .35s}.case .browser:hover{transform:translateY(-6px)}
+
+/* concept screens: sized in cqw so they scale like a screenshot */
+.browser{container-type:inline-size;border-radius:12px;overflow:hidden;background:#dfe0e6}
+.bar{display:flex;gap:6px;padding:9px 13px}.bar u{width:9px;height:9px;border-radius:50%;background:#a9acb8}
+.scr{aspect-ratio:16/11;font-size:1.7cqw;line-height:1.45;display:flex;flex-direction:column;overflow:hidden}
+.mn{display:flex;justify-content:space-between;align-items:center;gap:2em;padding:2em 3.4em;font-size:.95em}
+.mn span{opacity:.75;word-spacing:1.4em}
+.olive{background:radial-gradient(circle at 80% 45%,#7a4a24 0,#2b1b10 32%,#120e0a 70%);color:#f4ead9;font-family:"Plus Jakarta Sans",sans-serif}
+.olive .logo{font:italic 300 1.7em Fraunces,Georgia,serif}
+.olive .main{flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:0 3.4em}
+.olive strong{display:block;font:300 5.4em/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.olive em{color:#e2a864}
+.olive .pill{display:inline-block;margin-top:2.2em;border:1px solid #e2a864;border-radius:99px;padding:.7em 1.8em}
+.olive svg{width:100%}
+.olive .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5em;padding:2em 3.4em 2.6em;border-top:1px solid #f4ead933}
+.olive .menu b{display:block;font:300 1.5em Fraunces,Georgia,serif}.olive .menu i{font-style:normal;opacity:.65;font-size:.9em}
+.north{background:#0e0e0f;color:#eee9df}
+.north .logo,.north strong,.north .list b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+.north .logo{font-size:1.6em;letter-spacing:.14em}
+.north .main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid #eee9df2e}
+.north .big{padding:2em 3.4em;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2em}
+.north strong{font-size:5.9em;line-height:1.04}
+.north strong em{font-style:normal;color:transparent;-webkit-text-stroke:.012em #c9a46a}
+.north .sq{background:#c9a46a;color:#0e0e0f;padding:.9em 2em;font-weight:800}
+.north .list{border-left:1px solid #eee9df2e;padding:2.4em 3em;display:flex;flex-direction:column;justify-content:center}
+.north .list div{display:flex;justify-content:space-between;gap:1em;padding:1.35em 0;border-bottom:1px solid #eee9df2e}
+.north .list b{font-size:1.35em;letter-spacing:.06em}.north .list i{font-style:normal;color:#c9a46a}
+.beam{background:#eceae4;color:#171a1c}
+.beam .logo{font-weight:800;font-size:1.4em;letter-spacing:-.03em}
+.beam .main{padding:1em 3.4em 0;display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
+.beam strong{font-size:5em;font-weight:800;letter-spacing:-.045em;line-height:1}
+.beam .sq{background:#171a1c;color:#fff;padding:.9em 1.8em;white-space:nowrap;font-weight:700}
+.beam .plan{flex:1;min-height:0;margin:2em 3.4em;background:#1d3b4a;display:flex}
+.beam .plan svg{width:100%;height:100%}
+.beam .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;padding:0 3.4em 2.4em}
+.beam .foot div{border-top:2px solid #171a1c;padding-top:.8em;font-weight:700}
+
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.price{border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:18px;background:var(--ink2)}
+.price.main{background:var(--amber);color:var(--ink)}
+.price .amt{font-size:clamp(3.6rem,8vw,5.6rem);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.price p{max-width:36ch}.price .btn{align-self:flex-start;margin-top:auto}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.about p{margin-top:20px}.about p.lead{font-size:1.45rem;line-height:1.5;margin-top:28px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;padding:24px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1}
+.steps b{display:block;font-size:1.15rem}.steps span{color:var(--muted)}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.contacts div{border-top:1px solid #ffffff44;padding-top:18px;overflow-wrap:anywhere}
+.contacts h3{font-size:.95rem;color:var(--amber);letter-spacing:0;margin-bottom:6px}.contacts p{font-size:1.15rem;font-weight:700}
+footer{border-top:1px solid #ffffff22;padding-block:28px;color:var(--soft);font-size:.9rem}
+@media(max-width:860px){
+.hero,.about,.prices,.case,.case:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+.case:nth-of-type(even) .browser{order:0}.case{gap:26px}.contacts{grid-template-columns:minmax(0,1fr)}
+section{padding-block:72px}.hero{padding-block:30px 72px}.price{padding:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stack .browser{animation:none}.btn,.case .browser{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="dark hero-bg">
+<header><nav class="w"><b>Maxim Treur<i>.</i></b><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<div class="w hero">
+<div><h1>Websites that make your business <em>look its best.</em></h1>
+<p>I design and build clean, professional websites for businesses of every kind, and I keep them up to date.</p>
+<div class="row"><a class="btn amber" href="#contact">Start your website</a><a class="btn ghost" href="#work">See my designs</a></div></div>
+<div class="stack" id="stack" aria-hidden="true"></div>
+</div>
+</div>
+
+<main>
+<section id="work"><div class="w">
+<div class="head"><h2>Selected concepts</h2><p>Example designs for fictional businesses, each with its own character.</p></div>
+
+<article class="case">
+<div class="browser" data-hero aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
+<div class="scr olive"><div class="mn"><b class="logo">Olive Table</b><span>Menu Story Visit</span></div>
+<div class="main"><div><strong>Slow food,<br><em>warm evenings.</em></strong><span class="pill">Reserve a table</span></div>
+<svg viewBox="0 0 200 200"><defs><radialGradient id="pl" cx=".4" cy=".35"><stop offset=".6" stop-color="#f7f1e6"/><stop offset="1" stop-color="#b9ad98"/></radialGradient><radialGradient id="sa" cx=".4" cy=".35"><stop offset="0" stop-color="#e9a04a"/><stop offset="1" stop-color="#6e2c12"/></radialGradient></defs><circle cx="108" cy="110" r="84" fill="#000" opacity=".35"/><circle cx="100" cy="100" r="84" fill="url(#pl)"/><circle cx="100" cy="100" r="60" fill="none" stroke="#cbbfa8"/><path d="M68 108c-4-28 30-44 52-30 18 12 14 40-8 48-22 7-42 0-44-18z" fill="url(#sa)"/><path d="M78 100q22-26 52-8" fill="none" stroke="#f6d08f" stroke-width="3" stroke-linecap="round"/><g fill="#4d6b2f"><path d="M118 122q20-14 32 0q-18 14-32 0z"/><path d="M82 78q-20-2-22-18q20-2 22 18z"/></g><g fill="#8f2a20"><circle cx="112" cy="72" r="6"/><circle cx="126" cy="80" r="4"/><circle cx="66" cy="126" r="4"/></g></svg></div>
+<div class="menu"><div><b>Roast pumpkin</b><i>Sage, brown butter · €14</i></div><div><b>Sea bass</b><i>Fennel, lemon · €23</i></div><div><b>Pear tart</b><i>Vanilla cream · €9</i></div></div></div></div>
+<div><h3>Olive Table, restaurant</h3><p>Candlelit colours and an elegant serif, so guests can taste the atmosphere before they arrive.</p><ul><li>Menu with prices</li><li>Reservation button up front</li><li>Opening hours and location</li></ul></div>
+</article>
+
+<article class="case">
+<div class="browser" data-hero aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
+<div class="scr north"><div class="mn"><b class="logo">North Barber</b><span>Services Team Visit</span></div>
+<div class="main"><div class="big"><strong>Sharp<br>cuts.<br><em>No fuss.</em></strong><span class="sq">Book a chair</span></div>
+<div class="list"><div><b>Haircut</b><i>€28</i></div><div><b>Skin fade</b><i>€32</i></div><div><b>Beard trim</b><i>€18</i></div><div><b>Cut and beard</b><i>€42</i></div></div></div></div></div>
+<div><h3>North Barber, barber shop</h3><p>Bold type and a price list you can read in two seconds. No clutter between a client and an appointment.</p><ul><li>Clear price list</li><li>Booking button</li><li>Team and opening hours</li></ul></div>
+</article>
+
+<article class="case">
+<div class="browser" data-hero aria-hidden="true"><div class="bar"><u></u><u></u><u></u></div>
+<div class="scr beam"><div class="mn"><b class="logo">Brick &amp; Beam</b><span>Projects Services Contact</span></div>
+<div class="main"><strong>Built to<br>last.</strong><span class="sq">Request a quote</span></div>
+<div class="plan"><svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMax meet"><g stroke="#ffffff" opacity=".09"><path d="M0 30H600M0 70H600M0 110H600M0 150H600M60 0V190M140 0V190M220 0V190M300 0V190M380 0V190M460 0V190M540 0V190"/></g><g fill="none" stroke="#dbe9ee" stroke-width="2"><path d="M40 170H560M120 170V76H330V170M330 170V40H480V170M108 76H342M318 40H492"/><path d="M142 96h70v74M142 96v74M177 96v74M236 100h72v40h-72zM272 100v40M354 62h102v36H354zM388 62v36M422 62v36M354 118h44v52M354 118v52M416 118h40v30h-40z"/><circle cx="70" cy="118" r="22"/><path d="M70 140v30M522 170v-44"/><circle cx="522" cy="108" r="20"/></g><g stroke="#ffc94a" stroke-width="1.5" fill="none"><path d="M120 24H480M120 18v12M330 18v12M480 18v12"/></g></svg></div>
+<div class="foot"><div>Extensions</div><div>Kitchens</div><div>Roofing</div></div></div></div>
+<div><h3>Brick &amp; Beam, construction</h3><p>An architect's drawing and solid type show craftsmanship, and lead straight to a quote request.</p><ul><li>Services overview</li><li>Project showcase</li><li>Quote request</li></ul></div>
+</article>
+</div></section>
+
+<section class="dark" id="pricing"><div class="w">
+<div class="head"><h2>Simple pricing</h2><p>Pay for your website, and for maintenance only when you need it.</p></div>
+<div class="prices">
+<div class="price main"><h3>New website</h3><div class="amt">€500</div><p>One website for your business, designed and built by me.</p><a class="btn solid" href="#contact">Ask about a website</a></div>
+<div class="price"><h3>Maintenance</h3><div class="amt">€300</div><p>Per maintenance session, whenever your website needs an update.</p><a class="btn ghost" href="#contact">Ask about maintenance</a></div>
+</div></div></section>
+
+<section id="about"><div class="w about">
+<div><h2>About me</h2>
+<p class="lead">It started with my older brother. He showed me how a website is built, and I was hooked.</p>
+<p>You begin with an empty screen, and a little later there is something real that people can visit. That was a year ago. Since then I've kept building and discovering what I can do with this skill.</p>
+<p>Now I want to use it for businesses like yours. You work directly with me, from the first idea to the finished site.</p></div>
+<ol class="steps">
+<li><div><b>Talk</b><span>You tell me about your business.</span></div></li>
+<li><div><b>Plan</b><span>We agree on what you need.</span></div></li>
+<li><div><b>Build</b><span>I design and build your website.</span></div></li>
+<li><div><b>Launch</b><span>You give feedback and the site goes live.</span></div></li>
+</ol></div></section>
+
+<section class="dark hero-bg" id="contact"><div class="w">
+<div class="head"><h2>Let's build yours.</h2><p>Tell me what your business does and what you need.</p></div>
+<div class="contacts">
+<div><h3>Email</h3><p data-c="email">maximtreur9@gmail.com</p></div>
+<div><h3>Phone</h3><p data-c="phone">+31 6 16152736</p></div>
+<div><h3>WhatsApp</h3><p data-c="whatsapp">+31 6 16152736</p></div>
+</div></div></section>
+</main>
+<footer class="dark"><div class="w">© 2026 Maxim Treur</div></footer>
+<script>
+// Vul hier je gegevens in. Telefoon en WhatsApp met landcode, bijv. +31 6 ...
+const CONTACT={email:"maximtreur9@gmail.com",phone:"+31 6 16152736",whatsapp:"+31 6 16152736"};
+const link={email:v=>"mailto:"+v,phone:v=>"tel:"+v.replace(/\s/g,""),whatsapp:v=>"https://wa.me/"+v.replace(/\D/g,"")};
+for(const k in CONTACT){const v=CONTACT[k];if(!v)continue;const a=document.createElement("a");a.href=link[k](v);a.textContent=v;document.querySelector('[data-c="'+k+'"]').replaceChildren(a)}
+// de drie ontwerpen ook bovenaan tonen
+const stack=document.getElementById("stack");
+[...document.querySelectorAll("[data-hero]")].reverse().forEach(n=>stack.appendChild(n.cloneNode(true)));
+</script>
+</body>
+</html>
