@@ -30,33 +30,33 @@ footer{padding-block:28px;background:var(--ink);color:var(--white)}
 .scr{aspect-ratio:16/11;font-size:1.7cqw;line-height:1.45;display:flex;flex-direction:column;overflow:hidden}
 .mn{display:flex;justify-content:space-between;align-items:center;gap:2em;padding:2em 3.4em;font-size:.95em}
 .mn span{opacity:.75;word-spacing:1.4em}
-.olive{background:radial-gradient(circle at 80% 45%,#7a4a24 0,#2b1b10 32%,#120e0a 70%);color:#f4ead9;font-family:"Plus Jakarta Sans",sans-serif}
-.olive .logo{font:italic 300 1.7em Fraunces,Georgia,serif}
-.olive .main{flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:0 3.4em}
-.olive strong{display:block;font:300 5.4em/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em}
-.olive em{color:#e2a864}
-.olive .pill{display:inline-block;margin-top:2.2em;border:1px solid #e2a864;border-radius:99px;padding:.7em 1.8em}
-.olive svg{width:100%}
-.olive .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5em;padding:2em 3.4em 2.6em;border-top:1px solid #f4ead933}
-.olive .menu b{display:block;font:300 1.5em Fraunces,Georgia,serif}.olive .menu i{font-style:normal;opacity:.65;font-size:.9em}
-.north{background:#0e0e0f;color:#eee9df}
-.north .logo,.north strong,.north .list b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
-.north .logo{font-size:1.6em;letter-spacing:.14em}
-.north .main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid #eee9df2e}
-.north .big{padding:2em 3.4em;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2em}
-.north strong{font-size:5.9em;line-height:1.04}
-.north strong em{font-style:normal;color:transparent;-webkit-text-stroke:.012em #c9a46a}
-.north .sq{background:#c9a46a;color:#0e0e0f;padding:.9em 2em;font-weight:800}
-.north .list{border-left:1px solid #eee9df2e;padding:2.4em 3em;display:flex;flex-direction:column;justify-content:center}
-.north .list div{display:flex;justify-content:space-between;gap:1em;padding:1.35em 0;border-bottom:1px solid #eee9df2e}
-.north .list b{font-size:1.35em;letter-spacing:.06em}.north .list i{font-style:normal;color:#c9a46a}
-.beam{background:#eceae4;color:#171a1c}
-.beam .logo{font-weight:800;font-size:1.4em;letter-spacing:-.03em}
-.beam .main{padding:1em 3.4em 0;display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
-.beam strong{font-size:5em;font-weight:800;letter-spacing:-.045em;line-height:1}
-.beam .sq{background:#171a1c;color:#fff;padding:.9em 1.8em;white-space:nowrap;font-weight:700}
-.beam .plan{flex:1;min-height:0;margin:2em 3.4em;background:#1d3b4a;display:flex}
-.beam .plan svg{width:100%;height:100%}
-.beam .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;padding:0 3.4em 2.4em}
-.beam .foot div{border-top:2px solid #171a1c;padding-top:.8em;font-weight:700}
+.resto{background:radial-gradient(circle at 80% 45%,#7a4a24 0,#2b1b10 32%,#120e0a 70%);color:#f4ead9;font-family:"Plus Jakarta Sans",sans-serif}
+.resto .logo{font:italic 300 1.7em Fraunces,Georgia,serif}
+.resto .main{flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:0 3.4em}
+.resto strong{display:block;font:300 5.4em/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.resto em{color:#e2a864}
+.resto .pill{display:inline-block;margin-top:2.2em;border:1px solid #e2a864;border-radius:99px;padding:.7em 1.8em}
+.resto svg{width:100%}
+.resto .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5em;padding:2em 3.4em 2.6em;border-top:1px solid #f4ead933}
+.resto .menu b{display:block;font:300 1.5em Fraunces,Georgia,serif}.resto .menu i{font-style:normal;opacity:.65;font-size:.9em}
+.barber{background:#0e0e0f;color:#eee9df}
+.barber .logo,.barber strong,.barber .list b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+.barber .logo{font-size:1.6em;letter-spacing:.14em}
+.barber .main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid #eee9df2e}
+.barber .big{padding:2em 3.4em;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2em}
+.barber strong{font-size:5.9em;line-height:1.04}
+.barber strong em{font-style:normal;color:transparent;-webkit-text-stroke:.012em #c9a46a}
+.barber .sq{background:#c9a46a;color:#0e0e0f;padding:.9em 2em;font-weight:800}
+.barber .list{border-left:1px solid #eee9df2e;padding:2.4em 3em;display:flex;flex-direction:column;justify-content:center}
+.barber .list div{display:flex;justify-content:space-between;gap:1em;padding:1.35em 0;border-bottom:1px solid #eee9df2e}
+.barber .list b{font-size:1.35em;letter-spacing:.06em}.barber .list i{font-style:normal;color:#c9a46a}
+.builder{background:#eceae4;color:#171a1c}
+.builder .logo{font-weight:800;font-size:1.4em;letter-spacing:-.03em}
+.builder .main{padding:1em 3.4em 0;display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
+.builder strong{font-size:5em;font-weight:800;letter-spacing:-.045em;line-height:1}
+.builder .sq{background:#171a1c;color:#fff;padding:.9em 1.8em;white-space:nowrap;font-weight:700}
+.builder .plan{flex:1;min-height:0;margin:2em 3.4em;background:#1d3b4a;display:flex}
+.builder .plan svg{width:100%;height:100%}
+.builder .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;padding:0 3.4em 2.4em}
+.builder .foot div{border-top:2px solid #171a1c;padding-top:.8em;font-weight:700}
 
