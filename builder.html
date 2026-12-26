@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drevano Build</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.65 Inter,system-ui,sans-serif}
+.back{display:block;padding:8px 16px;background:#ffd25a;color:#14110f;font:700 13px/1.4 system-ui;text-align:center}
+header,section,footer{padding-inline:max(22px,calc((100% - 1040px)/2))}section{padding-block:80px;scroll-margin-top:10px}
+header{display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:22px;align-items:center}header b{margin-right:auto;font-size:1.5rem}header a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h1{font-size:clamp(3rem,9vw,6.2rem)}h2{font-size:clamp(2rem,5vw,3rem)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}svg{width:100%;height:auto}
+.btn,button{display:inline-block;border:0;padding:15px 26px;font:700 1rem Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+form{display:grid;gap:14px;max-width:460px}label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+input,select,textarea{width:100%;padding:13px;font:inherit;border:1px solid #8886;background:#fff;color:#111}
+.line{display:flex;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid #8884}.line small{display:block;opacity:.7}
+footer{padding-block:34px;font-size:.9rem;opacity:.8}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}section{padding-block:54px}}
+
+body{background:#eceae4;color:#171a1c}h1,h2{letter-spacing:-.045em;font-weight:800}.blue{background:#1d3b4a;color:#fff}
+.btn,button{background:#171a1c;color:#fff}.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}.services div{border-top:4px solid #171a1c;padding-top:16px}header{background:#eceae4dd}h1{font-size:clamp(3.4rem,8vw,6rem)}.services div{background:#fff;padding:24px;border-radius:0 0 16px 16px;transition:transform .25s}.services div:hover{transform:translateY(-8px)}header{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+h2,.hero-art{animation:none}section>*{min-width:0}
+h1,h1+p,h1~.btn,.art{animation:up .9s ease both}h1+p{animation-delay:.15s}h1~.btn{animation-delay:.3s}.art{animation-delay:.2s}
+@keyframes up{from{transform:translateY(28px)}to{transform:none}}
+.btn,button{transition:transform .2s,filter .2s}.btn:hover,button:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.line{transition:padding .2s}.line:hover{padding-inline:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.card{padding:26px;border-radius:18px;transition:transform .25s}.card:hover{transform:translateY(-8px)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}header{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pic{position:relative}.pic>svg{display:block}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px}
+</style></head><body>
+<a class="back" href="work.html">I made this demo especially for my portfolio. The business is made up. A real website, with real photos, your own texts and extra features, can look much better. ← Back</a>
+<header><b>Drevano Build</b><a href="#services">Services</a><a href="#steps">How we work</a><a href="#quote">Quote</a></header>
+<section class="two"><div><h1>Built to last.</h1><p>Extensions, kitchens and roofs, built with care for the house you already love.</p><a class="btn" href="#quote">Request a quote</a></div><div class="pic"><svg class="art" style="background:#1d3b4a;border-radius:18px;padding:18px;aspect-ratio:1/.8" viewBox="0 0 600 190" preserveAspectRatio="xMidYMid meet"><g stroke="#ffffff" opacity=".09"><path d="M0 30H600M0 70H600M0 110H600M0 150H600M60 0V190M140 0V190M220 0V190M300 0V190M380 0V190M460 0V190M540 0V190"/></g><g fill="none" stroke="#dbe9ee" stroke-width="2"><path d="M40 170H560M120 170V76H330V170M330 170V40H480V170M108 76H342M318 40H492"/><path d="M142 96h70v74M142 96v74M177 96v74M236 100h72v40h-72zM272 100v40M354 62h102v36H354zM388 62v36M422 62v36M354 118h44v52M354 118v52M416 118h40v30h-40z"/><circle cx="70" cy="118" r="22"/><path d="M70 140v30M522 170v-44"/><circle cx="522" cy="108" r="20"/></g><g stroke="#ffc94a" stroke-width="1.5" fill="none"><path d="M120 24H480M120 18v12M330 18v12M480 18v12"/></g></svg><img src="house.jpg" alt="A finished building project" onerror="this.remove()"></div></section>
+<section class="blue"><div class="cards"><div><h2>One team</h2><p>From first drawing to last coat of paint.</p></div><div><h2>Clear price</h2><p>You know the cost before we start.</p></div><div><h2>Tidy site</h2><p>We clean up at the end of each day.</p></div></div></section>
+<section id="services"><h2>What we build</h2><div class="services"><div><h3>Extensions</h3><p>More room downstairs or an extra floor, drawn to fit your home.</p></div><div><h3>Kitchens</h3><p>From taking out the old one to fitting the last handle.</p></div><div><h3>Roofing</h3><p>Repairs, insulation and full replacements.</p></div></div></section>
+<section id="steps" class="blue"><h2>How a project goes</h2><div class="line"><div><b>1. Visit</b><small>We look at your home and listen.</small></div><b></b></div><div class="line"><div><b>2. Quote</b><small>A clear price on paper.</small></div><b></b></div><div class="line"><div><b>3. Build</b><small>One point of contact until it is done.</small></div><b></b></div></section>
+<section id="quote" class="two"><div><h2>Request a quote</h2><p>Tell us what you have in mind.</p></div><form><label>Name<input type="text" required></label><label>Email<input type="email" required></label><label>Project<select><option>Extension</option><option>Kitchen</option><option>Roofing</option></select></label><label>Your plans<textarea rows="4"></textarea></label><button>Send request</button><output></output></form></section>
+<footer>Drevano Build · Example Street 3</footer>
+<script>document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();f.querySelector("output").textContent="This is a demo, so nothing was sent. On a real website this would reach the business."}))</script>
+<a href="index.html" style="position:fixed;z-index:20;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:14px 20px;border-radius:99px;background:#ffd25a;color:#14110f;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px #0007">← Back to Maxim's site</a>
+</body></html>
